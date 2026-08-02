@@ -22,3 +22,14 @@ export async function fetchProducts(page = 1) {
     return data;
     
 }
+
+export async function fetchByCategory(category) {
+    const { data } = await axios.get(`${END_POINTS.productsByCategory}/${category}`)
+    return data;
+}
+
+export async function fetchBySearch(searchQuery) {
+    const { data } = await axios.get(`${END_POINTS.productsBySearch}?q=${searchQuery}`)
+    
+    return data;
+}
